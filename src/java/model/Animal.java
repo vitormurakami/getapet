@@ -11,6 +11,7 @@ package model;
  */
 public class Animal {
     private int id;
+    private int ongId;
     private String nome;
     private String descricao;
     private String porte;
@@ -90,6 +91,14 @@ public class Animal {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public int getOngId() {
+        return ongId;
+    }
+
+    public void setOngId(int ongId) {
+        this.ongId = ongId;
     }
     
     

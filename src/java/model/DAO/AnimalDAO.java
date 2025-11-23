@@ -18,27 +18,6 @@ import model.Animal;
  * @author Vitor
  */
 public class AnimalDAO {
-    public boolean adotarAnimal(int animalId) throws ClassNotFoundException{
-        Connection conn = null;
-        
-        try {
-            conn = ConectaBanco.conectar(); //Criando conexão com o banco
-            Statement stmt = conn.createStatement(); //Instanciando statemant
-            String sql = "UPDATE getapet.animal SET status='ADOTADO' WHERE id=" + animalId;//Criando instrução sql
-            int linhasAfetadas = stmt.executeUpdate(sql);
-            conn.close(); // Fechando conexão
-            
-            if(linhasAfetadas > 0){
-                return true;
-            }else { 
-                return false;
-            }
-            
-        } catch (SQLException ex) {
-            return false;
-        }
-    }
-    
     public Animal consultarAnimalPorId(int animalId) throws ClassNotFoundException{
         Connection conn = null;
         

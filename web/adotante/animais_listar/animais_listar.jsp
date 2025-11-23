@@ -20,8 +20,8 @@
     <body>
         <header>
             <nav class="menu">
-                <a href="/alterar-dados.html" class="btn">Minhas adoções</a>
-                <a href="/visualizar-adocoes.html" class="btn">Meus dados</a>
+                <a href="../adotante_consultar_adocoes/adotante_consultar_adocoes.jsp" class="btn">Minhas adoções</a>
+                <a href="" class="btn">Meus dados</a>
             </nav>
         </header>
         <%

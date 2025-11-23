@@ -4,28 +4,49 @@
     Author     : Vitor Hideo Murakami e Caio Rodrigues
 --%>
 
+<%@page import="model.DAO.AdocaoDAO"%>
 <%@page import="model.DAO.AnimalDAO"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <meta charset="UTF-8">
+        <title>Adoção</title>
+        <link rel="stylesheet" href="style.css">
     </head>
-    <%
-        AnimalDAO animalDao = new AnimalDAO();
-        boolean result;
-        result = animalDao.adotarAnimal(Integer.parseInt(request.getParameter("animalId")));
-        
-        if(result == true){
-        %>
-            <h2>Animal adotado com sucesso</h2>  
+
+    <body>
+
         <%
-        }else{
+            String animalNome = request.getParameter("animalNome");
+            int animalId = Integer.parseInt(request.getParameter("animalId"));
+            int ongId = Integer.parseInt(request.getParameter("ongId"));
+            int adotanteId = Integer.parseInt(request.getParameter("animalId")); // conferir isso depois
+
+            AdocaoDAO adocaoDao = new AdocaoDAO();
+            boolean resultAdocao = adocaoDao.aplicarAdocao(animalNome, animalId, ongId, adotanteId);
+            
+            if (resultAdocao == true) {
         %>
-            <h2>Ocorreu um erro, tente mais tarde</h2>
-        <%    
-        }
-    %>
-        
+        <div class="display-adocao">
+            <div class="box">
+                <h1>Solicitação de adoção enviada!</h1>
+                <p> A ONG irá analisar seu pedido e entrará em contato em breve.</p>
+                <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar ao início</a>
+            </div>
+        </div>
+        <%
+            }else {
+        %>
+        <div class="display-adocao">
+            <div class="box">
+                <h1 class="h1-erro">Ocorreu um erro!</h1>
+                <p class="p-erro"> Não foi possível enviar sua aplicação. Tente novamente mais tarde.</p>
+                <a href="../animais_listar/animais_listar.jsp" class="btn erro-btn">Voltar ao início</a>
+            </div>
+        </div>
+        <%
+            }
+        %>
+    </body>
 </html>
