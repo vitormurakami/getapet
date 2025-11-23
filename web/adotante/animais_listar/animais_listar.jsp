@@ -21,7 +21,7 @@
         <header>
             <nav class="menu">
                 <a href="../adotante_consultar_adocoes/adotante_consultar_adocoes.jsp" class="btn">Minhas adoções</a>
-                <a href="" class="btn">Meus dados</a>
+                <a href="../adotante_consultar_dados/adotante_consultar_dados.jsp" class="btn">Meus Dados</a>
             </nav>
         </header>
         <%
