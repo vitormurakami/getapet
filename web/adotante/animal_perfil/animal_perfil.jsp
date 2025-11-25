@@ -26,6 +26,7 @@
             Animal animal;
 
             animal = animalDao.consultarAnimalPorId(Integer.parseInt(request.getParameter("animalId")));
+            System.out.println("id: " + animal.getId());
             animal.getId();
         %>
 
@@ -47,12 +48,12 @@
                 <div class="info-grid">
                     <div class="info-item">
                         <label>Nome</label>
-                        <div class="info-box"></div>
+                        <div class="info-box"><%=animal.getNome()%></div>
                     </div>
 
                     <div class="info-item">
                         <label>Espécie</label>
-                        <div class="info-box"></div>
+                        <div class="info-box"><%=animal.getEspecie()%></div>
                     </div>
 
                     <div class="info-item">
@@ -62,17 +63,17 @@
 
                     <div class="info-item">
                         <label>Porte</label>
-                        <div class="info-box"></div>
+                        <div class="info-box"><%=animal.getPorte()%></div>
                     </div>
 
                     <div class="info-item">
                         <label>Peso</label>
-                        <div class="info-box"></div>
+                        <div class="info-box"><%=animal.getPeso()%></div>
                     </div>
 
                     <div class="info-item">
                         <label>Comportamento</label>
-                        <div class="info-box"></div>
+                        <div class="info-box"><%=animal.getComportamento()%></div>
                     </div>
                 </div>
                 <div class="botoes-animal">

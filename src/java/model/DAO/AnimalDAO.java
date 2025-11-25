@@ -27,7 +27,7 @@ public class AnimalDAO {
         try {
             conn = ConectaBanco.conectar(); //Criando conexão com o banco
             Statement stmt = conn.createStatement(); //Instanciando statemant
-            String sql = "SELECT id, nome, descricao, porte, comportamento, especie, peso, raca, status FROM getapet.animal where id = " + animalId;//Criando instrução sql
+            String sql = "SELECT id, nome, descricao, porte, comportamento, especie, peso, status FROM getapet.animal where id = " + animalId;//Criando instrução sql
 
             ResultSet rs = stmt.executeQuery(sql); //Executando instrução sql
 
@@ -41,7 +41,6 @@ public class AnimalDAO {
                 animal.setComportamento(rs.getString("comportamento"));
                 animal.setEspecie(rs.getString("especie"));
                 animal.setPeso(Double.parseDouble(rs.getString("peso")));
-                animal.setRaca(rs.getString("raca"));
                 animal.setStatus(rs.getString("status"));
                 conn.close(); // Fechando conexão
                 return animal;

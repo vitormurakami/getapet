@@ -18,7 +18,6 @@ public class Animal {
     private String comportamento;
     private String especie;
     private double peso;
-    private String raca;
     private String status;
 
     public int getId() {
@@ -68,15 +67,7 @@ public class Animal {
     public void setPeso(double peso) {
         this.peso = peso;
     }
-
-    public String getRaca() {
-        return raca;
-    }
-
-    public void setRaca(String raca) {
-        this.raca = raca;
-    }
-
+    
     public String getStatus() {
         return status;
     }
