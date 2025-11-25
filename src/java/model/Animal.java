@@ -17,7 +17,7 @@ public class Animal {
     private String porte;
     private String comportamento;
     private String especie;
-    private String peso;
+    private double peso;
     private String raca;
     private String status;
 
@@ -61,11 +61,11 @@ public class Animal {
         this.especie = especie;
     }
 
-    public String getPeso() {
+    public double getPeso() {
         return peso;
     }
 
-    public void setPeso(String peso) {
+    public void setPeso(double peso) {
         this.peso = peso;
     }
 

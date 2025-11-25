@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <title>Cadastrar animal</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="style.css" rel="stylesheet" type="text/css"/>
+    </head>
+    <body>
+        <header>
+            <nav class="menu">
+                <a href="" class="btn">Meus dados</a>
+            </nav>
+        </header>
+        <div class="container">
+            <h1>Cadastro Pet</h1>
+
+            <form class="form-pet" action="animal_cadastrar.jsp">
+
+                <label>Nome</label>
+                <input type="text" name="nome">
+
+                <label>Espécie</label>
+                <select name="especie">
+                    <option value=""></option>
+                    <option value="CACHORRO">Cachorro</option>
+                    <option value="GATO">Gato</option>
+                    <option value="AVE">Ave</option>
+                </select>
+
+                <label>Porte</label>
+                <select name="porte">
+                    <option value=""></option>
+                    <option value="PEQUENO">Pequeno</option>
+                    <option value="MEDIO">Médio</option>
+                    <option value="GRANDE">Grande</option>
+                </select>
+
+                <label>Peso</label>
+                <input type="number" name="peso" step="0.1">
+
+                <label>Comportamento</label>
+                <select name="comportamento">
+                    <option value=""></option>
+                    <option value="DOCIL">Dócil</option>
+                    <option value="AGITADO">Agitado</option>
+                    <option value="BRINCALHAO">Brincalhão</option>
+                    <option value="TIMIDO">Tímido</option>
+                    <option value="SOCIAL">Sociável</option>
+                </select>
+                <label>Descrição</label>
+                <input type="text" name="descricao">
+
+                <div class="buttons">
+                    <button type="button" onclick="window.location.href = '../animais_listar/animais_listar.jsp'" class="btn-voltar">Voltar</button>
+                    <button type="submit" class="btn-cadastrar">Cadastre</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

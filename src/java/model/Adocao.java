@@ -12,6 +12,7 @@ import java.util.Date;
  */
 public class Adocao {
     private int id;
+    private String animalNome;
     private int animalId;
     private int ongId;
     private int adotanteId;
@@ -64,6 +65,14 @@ public class Adocao {
 
     public void setAnimalId(int animalId) {
         this.animalId = animalId;
+    }
+
+    public String getAnimalNome() {
+        return animalNome;
+    }
+
+    public void setAnimalNome(String animalNome) {
+        this.animalNome = animalNome;
     }
     
     

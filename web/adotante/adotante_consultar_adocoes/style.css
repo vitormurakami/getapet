@@ -1,0 +1,127 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+header {
+    background: #D9D9D9;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.menu {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn {
+    text-decoration: none;
+    background: #AC7F5E;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #2F2E41;
+    color: white;
+    font-weight: 600;
+}
+
+/* Distribuindo melhor os campos */
+th:nth-child(1), td:nth-child(1) {
+    width: 30%; /* Nome do animal maior */
+}
+
+th:nth-child(2), td:nth-child(2) {
+    width: 20%; /* Status médio */
+    text-align: center;
+}
+
+th:nth-child(3), td:nth-child(3) {
+    width: 25%; /* Data */
+    text-align: center;
+}
+
+th:nth-child(4), td:nth-child(4) {
+    width: 25%; /* Botões */
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Botões */
+.btn-adotar {
+    background-color: #34C759;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-adotar:hover {
+    background-color: #28a745;
+}
+
+.btn-cancelar {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar:hover {
+    opacity: 0.8;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin: 20px auto 20px auto; /* topo: 0, lateral: auto, bottom: 20px */
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    table, th, td {
+        font-size: 14px;
+    }
+
+    .btn-adotar, .btn-cancelar {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}

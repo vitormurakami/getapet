@@ -14,38 +14,48 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>JSP Page</title>
+        <link href="style.css" rel="stylesheet" type="text/css"/>
     </head>
     <body>
         <header>
             <nav class="menu">
-                <a href="../adotante_consultar_adocoes/adotante_consultar_adocoes.jsp" class="btn">Minhas adoções</a>
                 <a href="" class="btn">Meus dados</a>
             </nav>
         </header>
-        <main class="container">
-            <section class="lista-animais">
+        <h1>Minhas adoções</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome do Animal</th>
+                    <th>Status de Adoção</th>
+                    <th>Data</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
                 <%
                     List<Adocao> list = new ArrayList();
                     AdocaoDAO adocaoDao = new AdocaoDAO();
                     list = adocaoDao.consultarAdocoes();
                     for (int i = 0; i < list.size(); i++) {
                 %>
-                <div class="animal-card">
-                    <input type="text" value="<%=list.get(i).getStatus()%>" disabled>
-                    
-                    <button class="btn-delete">Del.</button>
-                    <button class="btn-edit">Editar</button>
-                </div>
+                <tr>
+                    <td><%=list.get(i).getAnimalNome()%></td>
+                    <td><%=list.get(i).getStatus()%></td>
+                    <td>23/11/2025</td>
+                <%
+                    if(list.get(i).getStatus().equals("EM ANALISE")){
+                %>
+                    <td><button class="btn-cancelar">Cancelar solicitação</button></td>
                 <%
                     }
                 %>
-            </section>
-            <aside class="sidebar">
-                <button class="btn-action add">Adicionar um animal</button>
-                <button class="btn-action view">Visualizar adoções</button>
-            </aside>
-
-        </main>
+                </tr>
+                <%
+                    }
+                %>
+            </tbody>
+        </table>
 
     </body>
 </html>

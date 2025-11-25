@@ -50,12 +50,13 @@ public class AdocaoDAO {
             conn = ConectaBanco.conectar();
 
             Statement stmt = conn.createStatement();
-            String sql = "SELECT id, ani_id, ado_id, ong_id, `data`, status FROM getapet.adocao_lancamento;";
+            String sql = "SELECT id, ani_nome, ani_id, ado_id, ong_id, `data`, status FROM getapet.adocao_lancamento;";
             ResultSet rs = stmt.executeQuery(sql);
 
             while (rs.next()) {
                 Adocao adocao = new Adocao();
                 adocao.setId(rs.getInt("id"));
+                adocao.setAnimalNome(rs.getString("ani_nome"));
                 adocao.setAnimalId(rs.getInt("ani_id"));
                 adocao.setAdotanteId(rs.getInt("ado_id"));
                 adocao.setOngId(rs.getInt("ong_id"));

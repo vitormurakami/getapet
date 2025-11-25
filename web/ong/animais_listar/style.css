@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", sans-serif;
+}
+
+header {
+    background: #D9D9D9;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.menu {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn {
+    text-decoration: none;
+    background: #AC7F5E;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container principal */
+.container {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    flex-direction: column;
+}
+
+/* Área principal */
+.main {
+    flex: 1;
+}
+ 
+h1{
+    font-size: 28px;
+    color: #2c2c3e;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Lista de animais */
+.animal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #e0e0e0;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.animal-item input {
+    border: none;
+    background-color: #e0e0e0;
+    padding: 8px 10px;
+    border-radius: 4px;
+    flex: 1;
+    margin-right: 10px;
+}
+
+.animal-item input:focus {
+    outline: none;
+    box-shadow: 0 0 2px 2px rgba(0,0,0,0.2);
+}
+
+/* Botões */
+.btn-del {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+.btn-del:hover {
+    opacity: 0.8;
+}
+
+.btn-edit {
+    background-color: #2c2c3e;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-edit:hover {
+    opacity: 0.8;
+}
+
+/* Área lateral */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar button {
+    background-color: #00d1b2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.sidebar button:hover {
+    background-color: #00b894;
+}
+
+
