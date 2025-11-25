@@ -1,0 +1,41 @@
+<%-- 
+    Document   : adotante_alterar_dados
+    Created on : 23 de nov. de 2025, 21:12:57
+    Author     : Vitor Hideo e Caio Rodrigues
+--%>
+
+<%@page import="model.DAO.AdotanteDAO"%>
+<%@page import="model.Adotante"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>JSP Page</title>
+    </head>
+    <body>
+        <h2>Atualizando a sua conta...</h2>
+        <%
+            //Instancia do Objeto
+            Adotante adotante = new Adotante();
+
+            //Atribuindo valores ao obj
+            adotante.setNome(request.getParameter("nome"));
+            adotante.setEmail(request.getParameter("email"));
+            adotante.setTelefone(request.getParameter("telefone"));
+            adotante.setSenha(request.getParameter("senha"));
+            
+            //Gravando dados...
+            AdotanteDAO adotanteDao = new AdotanteDAO();
+            
+            if (adotanteDao.alterar(adotante)){
+                out.println("Nome: "+adotante.getNome());
+                out.println("E-Mail: "+adotante.getEmail());
+                out.println("Telefone: "+adotante.getTelefone());
+                out.println("Senha: "+adotante.getSenha());
+            }else{
+                out.println("Não atualizado...");
+            }
+        %>
+    </body>
+</html>

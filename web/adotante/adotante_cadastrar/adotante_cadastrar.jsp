@@ -12,22 +12,22 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>JSP Page</title>
+        <link href="style.css" rel="stylesheet" type="text/css"/>
     </head>
     <body>
-        <h1>Validando cadastro...</h1>
         <%
             Adotante adotante = new Adotante();
             adotante.setNome(request.getParameter("nome"));
             adotante.setEmail(request.getParameter("email"));
             adotante.setTelefone(request.getParameter("telefone"));
             adotante.setSenha(request.getParameter("senha"));
-            
+
             AdotanteDAO adotanteDao = new AdotanteDAO();
-            if(adotanteDao.cadastrar(adotante)){
-                %><h2>Cadastro realizado, volte a tela principal</h2> <%
-            }else{
-                %><h2>Cadastro não realizado, verifique os dados</h2><%
-}
+            if (adotanteDao.cadastrar(adotante)) {
+        %><h2>Cadastro realizado, volte a tela principal</h2> <%
+                } else {
+        %><h2>Cadastro não realizado, verifique os dados</h2><%
+                    }
         %>
     </body>
 </html>
