@@ -12,9 +12,9 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>JSP Page</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h2>Atualizando a sua conta...</h2>
         <%
             //Instancia do Objeto
             Adotante adotante = new Adotante();
@@ -24,18 +24,25 @@
             adotante.setEmail(request.getParameter("email"));
             adotante.setTelefone(request.getParameter("telefone"));
             adotante.setSenha(request.getParameter("senha"));
-            
+
             //Gravando dados...
             AdotanteDAO adotanteDao = new AdotanteDAO();
-            
-            if (adotanteDao.alterar(adotante)){
-                out.println("Nome: "+adotante.getNome());
-                out.println("E-Mail: "+adotante.getEmail());
-                out.println("Telefone: "+adotante.getTelefone());
-                out.println("Senha: "+adotante.getSenha());
-            }else{
-                out.println("Não atualizado...");
-            }
+
+            if (adotanteDao.alterar(adotante)) {%>
+            <div class="display-alterar-adoatante">
+                <div class="box">
+                <h1>Sucesso!</h1>
+                <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar à lista</a>
+            </div></div>
+        <%
+            } else { %>
+
+            <div>
+                <h1>Erro!</h1>
+                <p>Ocorreu um erro ao cadastrar</p>
+                <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar à lista</a>
+            </div>            <%
+                }
         %>
     </body>
 </html>

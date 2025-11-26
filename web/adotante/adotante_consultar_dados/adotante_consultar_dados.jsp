@@ -12,10 +12,11 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Atualizar Conta</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <div>
-            <h2>Sua conta</h2>
+        <div class="container">
+            <h1>Sua conta</h1>
             <%
                 // Instância do Objeto           
                 Adotante adotante = new Adotante();
@@ -24,7 +25,7 @@
                 AdotanteDAO adotanteDao = new AdotanteDAO();
                 adotante = adotanteDao.consultarIdAdotante(1);
             %>
-            <form method="post" action="adotante_alterar_dados.jsp">
+            <form class="form-adotante" method="post" action="adotante_alterar_dados.jsp">
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" value="<%=adotante.getNome()%>">
 
