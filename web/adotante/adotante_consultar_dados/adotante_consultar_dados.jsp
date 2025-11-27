@@ -2,6 +2,8 @@
     Document   : adotante_consultar_dados
     Created on : 23 de nov. de 2025, 18:26:02
     Author     : Vitor Hideo e Caio Rodrigues
+
+    JSP para consultar e apresentar dados do adotante
 --%>
 
 <%@page import="model.DAO.AdotanteDAO"%>
@@ -21,7 +23,7 @@
                 // Instância do Objeto           
                 Adotante adotante = new Adotante();
 
-                //Consultar Id...
+                //Consultar dados do adotante e apresentar no formulário abaixo para a alteração
                 AdotanteDAO adotanteDao = new AdotanteDAO();
                 adotante = adotanteDao.consultarIdAdotante(1);
             %>

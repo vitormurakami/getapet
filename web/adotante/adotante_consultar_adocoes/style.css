@@ -1,4 +1,8 @@
-/* Reset */
+/* 
+    Created on : 25 de nov. de 2025, 09:12:08
+    Author     : Caio Rodrigues e Vitor Hideo Murakami
+*/
+
 * {
     margin: 0;
     padding: 0;
@@ -77,22 +81,6 @@ tr:nth-child(even) {
     background-color: #f2f2f2;
 }
 
-/* Botões */
-.btn-adotar {
-    background-color: #34C759;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-
-.btn-adotar:hover {
-    background-color: #28a745;
-}
-
 .btn-cancelar {
     background-color: #e74c3c;
     color: white;
@@ -113,15 +101,25 @@ h1 {
     color: #333;
     margin: 20px auto 20px auto; /* topo: 0, lateral: auto, bottom: 20px */
 }
+.center {
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    margin-top: 20px;        /* Ajuste se quiser mais afastado do topo */
+}
 
-/* Responsivo */
-@media (max-width: 600px) {
-    table, th, td {
-        font-size: 14px;
-    }
+.btn-voltar {
+    background-color: #2F2E41;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
 
-    .btn-adotar, .btn-cancelar {
-        padding: 6px 10px;
-        font-size: 12px;
-    }
+.btn-voltar:hover {
+    background-color: #444357;
+    transform: translateY(-2px);
 }

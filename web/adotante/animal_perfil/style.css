@@ -1,10 +1,14 @@
+/* 
+    Created on : 25 de nov. de 2025, 23:08:56
+    Author     : Caio Rodrigues e Vitor Hideo Murakami
+*/
+
 * {
     margin: 0;
     padding: 0;
     font-family: "Roboto", sans-serif;
 }
 
-/* ESSENCIAL */
 html {
     height: 100%;
 }
@@ -73,14 +77,11 @@ main {
     padding: 1%;
 }
 
-/*--------------------*/
 .nome-ong{
     margin-top: 3%;
     text-align: center;
     
 }
-
-/*--------------------*/
 
 .info-grid {
     display: grid;
@@ -101,12 +102,10 @@ main {
     background: #f7f7f7;
     border-radius: 6px;
     padding-left: 10px;
-    display: flex;            /* ativa flexbox */
-    justify-content: left;  /* centraliza horizontal */
-    align-items: center;      /* centraliza vertical */
+    display: flex;
+    justify-content: left;
+    align-items: center;
 }
-
-/*-----------------*/
 
 .botoes-animal{
     margin-top: 3%;

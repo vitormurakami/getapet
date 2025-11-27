@@ -2,6 +2,8 @@
     Document   : animais_listar
     Created on : 16 de nov. de 2025, 16:43:16
     Author     : Vitor Hideo Murakami e Caio Rodrigues
+
+    JSP listar animais disponíveis para adoção
 --%>
 
 <%@page import="model.DAO.AnimalDAO"%>
@@ -14,7 +16,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <title>Animais</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
@@ -28,10 +30,10 @@
             List<Animal> animais = new ArrayList();
 
             AnimalDAO animalDAO = new AnimalDAO();
-            animais = animalDAO.listar();
+            animais = animalDAO.listar(); //Buscando lista de animais
 
-            if (animais == null || animais.isEmpty()) {
-                out.println("Nenhum animal encontrado");
+            if (animais == null || animais.isEmpty()) { 
+                out.println("Nenhum animal encontrado"); //Exibe a mensagem caso a lista estiver vazia
             } else {
                 for (int i = 0; i < animais.size(); i++) {
         %>

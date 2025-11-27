@@ -2,6 +2,8 @@
     Document   : animal_adotar
     Created on : 18 de nov. de 2025, 23:44:54
     Author     : Vitor Hideo Murakami e Caio Rodrigues
+
+    JSP solicitar adoção de um animal
 --%>
 
 <%@page import="model.DAO.AdocaoDAO"%>
@@ -18,15 +20,19 @@
     <body>
 
         <%
+            //Restagando valores dos parâmetros
             String animalNome = request.getParameter("animalNome");
             int animalId = Integer.parseInt(request.getParameter("animalId"));
             int ongId = Integer.parseInt(request.getParameter("ongId"));
-            int adotanteId = Integer.parseInt(request.getParameter("animalId")); // conferir isso depois
+            int adotanteId = Integer.parseInt(request.getParameter("adotanteId"));
+            String adotanteNome = request.getParameter("adotanteNome");
+            String adotanteTelefone = request.getParameter("adotanteTelefone");
 
             AdocaoDAO adocaoDao = new AdocaoDAO();
-            boolean resultAdocao = adocaoDao.aplicarAdocao(animalNome, animalId, ongId, adotanteId);
+            //Inserindo na base de dados a solicitação de adoção
+            boolean resultAdocao = adocaoDao.aplicarAdocao(animalNome, animalId, ongId, adotanteId, adotanteNome, adotanteTelefone); 
             
-            if (resultAdocao == true) {
+            if (resultAdocao == true) { //Exibindo mensagem de acordo com resultado da operação
         %>
         <div class="display-adocao">
             <div class="box">

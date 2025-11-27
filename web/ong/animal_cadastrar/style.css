@@ -1,13 +1,8 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
-*/
 /* 
     Created on : 24 de nov. de 2025, 00:26:18
-    Author     : Vitor
+    Author     : Vitor Hideo Murakami e Caio Rodrigues
 */
 
-/* Container principal */
 * {
     margin: 0;
     padding: 0;
@@ -20,25 +15,6 @@ header {
     border-bottom: 1px solid #ddd;
 }
 
-.menu {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.btn {
-    text-decoration: none;
-    background: #AC7F5E;
-    color: white;
-    padding: 8px 14px;
-    border-radius: 6px;
-    transition: 0.2s;
-}
-
-.btn:hover {
-    background: #0056b3;
-}
-
 .container {
     width: 100%;
     max-width: 500px;
@@ -46,7 +22,6 @@ header {
     text-align: left;
 }
 
-/* Título */
 .container h1 {
     font-size: 42px;
     font-weight: 600;
@@ -54,7 +29,6 @@ header {
     text-align: left;
 }
 
-/* Inputs */
 .form-pet label {
     font-size: 12px;
     margin-top: 10px;
@@ -70,7 +44,6 @@ header {
     margin-bottom: 5px;
 }
 
-/* Área dos botões */
 .buttons {
     display: flex;
     justify-content: center;
@@ -78,7 +51,6 @@ header {
     margin-top: 25px;
 }
 
-/* Botão Voltar */
 .btn-voltar {
     width: 120px;
     height: 33px;
@@ -89,7 +61,6 @@ header {
     cursor: pointer;
 }
 
-/* Botão Cadastrar */
 .btn-cadastrar {
     width: 120px;
     height: 33px;
@@ -109,4 +80,3 @@ select {
     background-color: white;
     margin-bottom: 5px;
 }
-

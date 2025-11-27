@@ -2,6 +2,8 @@
     Document   : adotante_alterar_dados
     Created on : 23 de nov. de 2025, 21:12:57
     Author     : Vitor Hideo e Caio Rodrigues
+
+    JSP alterar dados cadastrais do adotante
 --%>
 
 <%@page import="model.DAO.AdotanteDAO"%>
@@ -11,7 +13,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <title>Alterar dados adotante</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
@@ -25,24 +27,27 @@
             adotante.setTelefone(request.getParameter("telefone"));
             adotante.setSenha(request.getParameter("senha"));
 
-            //Gravando dados...
+            //Gravando dados no banco
             AdotanteDAO adotanteDao = new AdotanteDAO();
 
-            if (adotanteDao.alterar(adotante)) {%>
-            <div class="display-alterar-adoatante">
-                <div class="box">
+            if (adotanteDao.alterar(adotante)) { //Se sucesso, exibir mensagem de sucesso
+        %>
+        <div class="display-alterar-adoatante">
+            <div class="box">
                 <h1>Sucesso!</h1>
                 <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar à lista</a>
             </div></div>
-        <%
-            } else { %>
+            <%
+            } else { //Senão, exibir mensagem de erro
+            %>
 
-            <div>
-                <h1>Erro!</h1>
-                <p>Ocorreu um erro ao cadastrar</p>
-                <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar à lista</a>
-            </div>            <%
-                }
+        <div>
+            <h1>Erro!</h1>
+            <p>Ocorreu um erro ao cadastrar</p>
+            <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar à lista</a>
+        </div>            
+        <%
+            }
         %>
     </body>
 </html>

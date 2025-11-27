@@ -1,8 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+/* 
+    Created on : 26 de nov. de 2025, 23:06:31
+    Author     : Vitor Hideo Murakami e Caio Rodrigues
+*/
 
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     font-family: "Roboto", sans-serif;
 }
 
@@ -18,121 +22,121 @@ header {
     gap: 10px;
 }
 
-.btn {
+.btn-header {
     text-decoration: none;
-    background: #AC7F5E;
+    background: #2F2E41;
     color: white;
     padding: 8px 14px;
     border-radius: 6px;
     transition: 0.2s;
 }
 
-.btn:hover {
-    background: #0056b3;
+.btn-header:hover {
+    cursor: pointer;
+    transform: translateY(-2px);
+    transition: 0.2s;
 }
 
-body {
-    font-family: "Roboto", sans-serif;
-    background-color: #f5f5f5;
-    margin: 0;
-    padding: 0;
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 auto;
 }
 
-/* Container principal */
-.container {
-    display: flex;
-    padding: 20px;
-    gap: 20px;
-    flex-direction: column;
+th, td {
+    padding: 12px 15px;
+    text-align: left;
 }
 
-/* Área principal */
-.main {
-    flex: 1;
+th {
+    background-color: #2F2E41;
+    color: white;
+    font-weight: 600;
 }
- 
-h1{
-    font-size: 28px;
-    color: #2c2c3e;
-    margin-bottom: 20px;
-    margin-top: 20px;
+
+
+th:nth-child(1), td:nth-child(1) {
+    width: 25%;
+}
+
+th:nth-child(2), td:nth-child(2) {
+    width: 20%;
     text-align: center;
 }
 
-/* Lista de animais */
-.animal-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #e0e0e0;
-    padding: 10px 15px;
-    margin-bottom: 10px;
-    border-radius: 6px;
+th:nth-child(3), td:nth-child(3) {
+    width: 25%;
+    text-align: center;
 }
 
-.animal-item input {
+th:nth-child(4), td:nth-child(4) {
+    width: 25%;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+
+.btn-adotar {
+    background-color: #34C759;
+    color: white;
     border: none;
-    background-color: #e0e0e0;
-    padding: 8px 10px;
-    border-radius: 4px;
-    flex: 1;
-    margin-right: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
 
-.animal-item input:focus {
-    outline: none;
-    box-shadow: 0 0 2px 2px rgba(0,0,0,0.2);
+.btn-adotar:hover {
+    background-color: #28a745;
 }
 
-/* Botões */
-.btn-del {
+.btn-cancelar {
     background-color: #e74c3c;
     color: white;
     border: none;
     padding: 8px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    margin-right: 10px;
-    font-weight: 500;
-}
-
-.btn-del:hover {
-    opacity: 0.8;
-}
-
-.btn-edit {
-    background-color: #2c2c3e;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: 500;
-}
-
-.btn-edit:hover {
-    opacity: 0.8;
-}
-
-/* Área lateral */
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.sidebar button {
-    background-color: #00d1b2;
-    color: white;
-    border: none;
-    padding: 10px 15px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 500;
+    transition: all 0.3s ease;
 }
 
-.sidebar button:hover {
-    background-color: #00b894;
+.btn-cancelar:hover {
+    opacity: 0.8;
 }
 
+.btn-aprovar {
+    background-color: #34C759;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-aprovar:hover {
+    opacity: 0.8;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin: 20px auto 20px auto;
+}
+
+
+h2 {
+    text-align: center;
+}
 

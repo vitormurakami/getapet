@@ -15,6 +15,7 @@ public class Animal {
     private String nome;
     private String descricao;
     private String porte;
+    private String raca;
     private String comportamento;
     private String especie;
     private double peso;
@@ -90,6 +91,14 @@ public class Animal {
 
     public void setOngId(int ongId) {
         this.ongId = ongId;
+    }
+
+    public String getRaca() {
+        return raca;
+    }
+
+    public void setRaca(String raca) {
+        this.raca = raca;
     }
     
     

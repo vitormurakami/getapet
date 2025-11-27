@@ -1,9 +1,13 @@
 <%-- 
     Document   : animal_perfil
     Created on : 16 de nov. de 2025, 20:40:53
-    Author     : Vitor
+    Author     : Vitor Hideo Murakami e Caio Rodrigues
+
+    JSP exibir informações do animal
 --%>
 
+<%@page import="model.DAO.AdotanteDAO"%>
+<%@page import="model.Adotante"%>
 <%@page import="model.Animal"%>
 <%@page import="model.DAO.AnimalDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -11,7 +15,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <title>Perfil animal</title>
         <link href="style.css" rel="stylesheet" type="text/css"/>
     </head>
     <body>
@@ -25,9 +29,11 @@
             AnimalDAO animalDao = new AnimalDAO();
             Animal animal;
 
-            animal = animalDao.consultarAnimalPorId(Integer.parseInt(request.getParameter("animalId")));
-            System.out.println("id: " + animal.getId());
-            animal.getId();
+            animal = animalDao.consultarAnimalPorId(Integer.parseInt(request.getParameter("animalId"))); //Consulta dados do animal
+            
+            Adotante adotante = new Adotante();
+            AdotanteDAO adotanteDao = new AdotanteDAO();
+            adotante = adotanteDao.consultarIdAdotante(1); //Buscando dados do adotante caso queria solicitar adoção (adotante fixo 1)
         %>
 
         <main>
@@ -58,7 +64,7 @@
 
                     <div class="info-item">
                         <label>Raça</label>
-                        <div class="info-box"></div>
+                        <div class="info-box"><%=animal.getRaca()%></div>
                     </div>
 
                     <div class="info-item">
@@ -78,7 +84,7 @@
                 </div>
                 <div class="botoes-animal">
                     <button class="botao-voltar" onclick="window.location.href = '../animais_listar/animais_listar.jsp'">Voltar</button>
-                    <button class="botao-adotar" onclick="window.location.href = '../animal_adotar/animal_adotar.jsp?animalNome=<%=animal.getNome()%>&animalId=<%=animal.getId()%>&ongId=<%=animal.getOngId()%>&adotanteId=1'">APLICAR ADOÇÃO!</button>
+                    <button class="botao-adotar" onclick="window.location.href = '../animal_adotar/animal_adotar.jsp?animalNome=<%=animal.getNome()%>&animalId=<%=animal.getId()%>&ongId=<%=animal.getOngId()%>&adotanteId=1&adotanteNome=<%=adotante.getNome()%>&adotanteTelefone=<%=adotante.getTelefone()%>'">APLICAR ADOÇÃO!</button>
                 </div>
 
             </div>

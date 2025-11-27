@@ -1,3 +1,8 @@
+/* 
+    Created on : 25 de nov. de 2025, 21:51:09
+    Author     : Caio Rodrigues e Vitor Hideo Murakami
+*/
+
 * {
     margin: 0;
     padding: 0;
@@ -53,7 +58,6 @@ body {
     color: #555;
 }
 
-/* Botão padrão */
 .btn {
     display: inline-block;
     padding: 12px 28px;

@@ -27,7 +27,7 @@ public class AnimalDAO {
         try {
             conn = ConectaBanco.conectar(); //Criando conexão com o banco
             Statement stmt = conn.createStatement(); //Instanciando statemant
-            String sql = "SELECT id, nome, descricao, porte, comportamento, especie, peso, status FROM getapet.animal where id = " + animalId;//Criando instrução sql
+            String sql = "SELECT id, nome, descricao, porte, raca, comportamento, especie, peso, status FROM getapet.animal where id = " + animalId;//Criando instrução sql
 
             ResultSet rs = stmt.executeQuery(sql); //Executando instrução sql
 
@@ -38,6 +38,7 @@ public class AnimalDAO {
                 animal.setNome(rs.getString("nome"));
                 animal.setDescricao(rs.getString("descricao"));
                 animal.setPorte(rs.getString("porte"));
+                animal.setRaca(rs.getString("raca"));
                 animal.setComportamento(rs.getString("comportamento"));
                 animal.setEspecie(rs.getString("especie"));
                 animal.setPeso(Double.parseDouble(rs.getString("peso")));
@@ -117,24 +118,47 @@ public class AnimalDAO {
         }
     }
     
+    public boolean animalAdotado (int animalId) throws ClassNotFoundException {
+        Connection conn = null;
+
+        try {
+            conn = ConectaBanco.conectar(); //Criando conexão com o banco
+            Statement stmt = conn.createStatement(); //Instanciando statemant
+            String sql = "UPDATE getapet.animal SET status='ADOTADO' where id = " + animalId;//Criando instrução sql
+
+            int result = stmt.executeUpdate(sql); //Executando instrução sql
+            conn.close(); // Fechando conexão
+            if (result == 1) {
+                return true;
+            } else {    
+                return false;
+            }
+
+        } catch (SQLException ex) {
+            System.out.println("Erro SQL: " + ex);
+            return false;
+        }
+    }
+    
     public boolean cadastrar(Animal animal) throws ClassNotFoundException{
         Connection conn = null;
 
         try {
             conn = ConectaBanco.conectar(); //Criando conexão com o banco
             Statement stmt = conn.createStatement(); //Instanciando statemant
-            String sql = "INSERT INTO getapet.animal (nome, descricao, porte, comportamento, especie, peso, status) VALUES( ?, ?, ?, ?, ?, ?, ?);";
+            String sql = "INSERT INTO getapet.animal (ong_id, nome, descricao, porte, raca, comportamento, especie, peso, status) VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?);";
             
             PreparedStatement ps = conn.prepareStatement(sql);
             
-            
-            ps.setString(1, animal.getNome());
-            ps.setString(2, animal.getDescricao());
-            ps.setString(3, animal.getPorte());
-            ps.setString(4, animal.getComportamento());
-            ps.setString(5, animal.getEspecie());
-            ps.setDouble(6, animal.getPeso());
-            ps.setString(7, animal.getStatus());
+            ps.setInt(1, animal.getOngId());
+            ps.setString(2, animal.getNome());
+            ps.setString(3, animal.getDescricao());
+            ps.setString(4, animal.getPorte());
+            ps.setString(5, animal.getRaca());
+            ps.setString(6, animal.getComportamento());
+            ps.setString(7, animal.getEspecie());
+            ps.setDouble(8, animal.getPeso());
+            ps.setString(9, animal.getStatus());
 
             int result = ps.executeUpdate();
             conn.close(); // Fechando conexão

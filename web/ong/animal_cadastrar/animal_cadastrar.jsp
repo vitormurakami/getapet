@@ -1,7 +1,9 @@
 <%-- 
     Document   : animal_cadastrar
     Created on : 24 de nov. de 2025, 00:43:56
-    Author     : Vitor
+    Author     : Vitor Hideo Murakami
+
+    JSP para cadastrar um novo animal
 --%>
 
 <%@page import="model.Animal"%>
@@ -11,30 +13,28 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
+        <link href="styleResult.css" rel="stylesheet" type="text/css"/>
+        <title>Cadastro animal</title>
     </head>
     <body>
         <%
+            //Instanciando novo animal e setando informações recebidas do formulário
             AnimalDAO animalDao = new AnimalDAO();
             Animal animal = new Animal();
-
+            
+            animal.setOngId(1); //Fixando ong 1
             animal.setNome(request.getParameter("nome"));
             animal.setDescricao(request.getParameter("descricao"));
             animal.setPorte(request.getParameter("porte"));
+            animal.setRaca(request.getParameter("raca"));
             animal.setComportamento(request.getParameter("comportamento"));
             animal.setEspecie(request.getParameter("especie"));
-            //animal.setPeso(Double.parseDouble("peso"));
+            animal.setPeso(Double.parseDouble(request.getParameter("peso")));
             animal.setStatus("DISPONIVEL");
-
-            String pesoStr = request.getParameter("peso");
-            if (pesoStr != null && !pesoStr.trim().isEmpty()) {
-                animal.setPeso(Double.parseDouble(pesoStr));
-            } else {
-                animal.setPeso(0.0);
-            }
-
-            boolean result = animalDao.cadastrar(animal);
-            if (result == true) {
+            animal.setPeso(Double.parseDouble(request.getParameter("peso")));
+           
+            boolean result = animalDao.cadastrar(animal); //Cadastrando animal no banco de dados
+            if (result == true) { //Se o cadastro der certo exibe a mensagem de sucesso abaixo
         %>
         <div class="display">
             <div class="box">
@@ -44,7 +44,7 @@
             </div>
         </div>
         <%
-        } else {
+        } else { //Se o cadastro der erro exibe a mensagem de erro abaixo
         %>
         <div class="display">
             <div class="box">
