@@ -26,9 +26,11 @@
             int adocaoId = Integer.parseInt(request.getParameter("adocaoId"));
 
             AdocaoDAO adocaoDao = new AdocaoDAO();
-            boolean resultAdocao = adocaoDao.desistirAdocao(adocaoId, animalNome, animalId, ongId, adotanteId);//Remove registro de solicitação
+            //Remove registro de solicitação
+            boolean resultAdocao = adocaoDao.desistirAdocao(adocaoId, animalNome, animalId, ongId, adotanteId);
             
-            if (resultAdocao == true) { //Exibindo mensagem de acordo com resultado da operação
+            //Exibindo mensagem de acordo com resultado da operação
+            if (resultAdocao == true) { 
         %>
         <div class="display-adocao">
             <div class="box">

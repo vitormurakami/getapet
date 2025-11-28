@@ -35,7 +35,7 @@
         %>
         <p>Nenhum animal encontrado</p>
         <%
-        } else { // Se exisitir animal, monte a tabela abaixo
+        } else { // Se existir animal, monte a tabela abaixo
         %>
         <table>
             <thead>
@@ -48,7 +48,8 @@
             <tbody>
                 <%
                     for (int i = 0; i < animais.size(); i++) { 
-                    //Percorrendo a lista, para cada animal será criado uma nova linha com alguns dados e ações de visualizar as aplicações de adoção e excuir animal
+                    /*Percorrendo a lista, para cada animal será criado uma nova linha com 
+                    alguns dados e ações de visualizar as aplicações de adoção e excluir animal*/
                 %>
 
                 <tr>

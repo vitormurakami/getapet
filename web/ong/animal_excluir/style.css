@@ -15,7 +15,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-} /* Container principal */
+}
 .display {
     width: 100%;
     max-width: 450px;
@@ -26,20 +26,20 @@ body {
     background: #fff;
     padding: 40px 30px;
     border-radius: 16px;
-} /* Sucesso */
+}
 .display h1 {
     color: #2c2c3e;
 }
 .display .btn {
     background: #2c2c3e;
-} /* Erro */
+}
 
 .box p {
     margin: 12px 0 25px;
     font-size: 17px;
     line-height: 1.5;
     color: #555;
-} /* Botão padrão */
+}
 .btn {
     display: inline-block;
     padding: 12px 28px;

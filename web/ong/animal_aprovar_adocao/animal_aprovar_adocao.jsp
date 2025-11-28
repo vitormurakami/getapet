@@ -27,10 +27,14 @@
             Adocao adocao = new Adocao();
             AnimalDAO animalDao = new AnimalDAO();
             adocao = adocaoDao.consultarAdocaoPorId(adocaoId);
+            //Atualizando o status da solicitação de adoção de EM ANALISE para ADOTADO 
+            boolean resultAdocaoUpdate = adocaoDao.animalAdotado(adocao.getId(), adocao.getAnimalId()); 
             
-            boolean resultAdocaoUpdate = adocaoDao.animalAdotado(adocao.getId(), adocao.getAnimalId()); //Atualizando o status da solicitação de adoção de EM ANALISE para ADOTADO 
-            boolean resultAnimalUpdate = animalDao.animalAdotado(adocao.getAnimalId()); //Atualizando o status do animal de DISPONIVEL para ADOTADO
-            if (resultAdocaoUpdate == true && resultAnimalUpdate == true) { //Se as duas operações derem certo exiba a mensagem abaixo
+            //Atualizando o status do animal de DISPONIVEL para ADOTADO
+            boolean resultAnimalUpdate = animalDao.animalAdotado(adocao.getAnimalId()); 
+            
+            //Se as duas operações derem certo exiba a mensagem abaixo
+            if (resultAdocaoUpdate == true && resultAnimalUpdate == true) { 
         %>
         <div class="display-adocao">
             <div class="box">

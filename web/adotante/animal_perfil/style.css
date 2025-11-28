@@ -25,17 +25,19 @@ header {
     gap: 10px;
 }
 
-.btn {
+.btn-header {
     text-decoration: none;
-    background: #AC7F5E;
+    background: #2F2E41;
     color: white;
     padding: 8px 14px;
     border-radius: 6px;
     transition: 0.2s;
 }
 
-.btn:hover {
-    background: #0056b3;
+.btn-header:hover {
+    cursor: pointer;
+    transform: translateY(-2px);
+    transition: 0.2s;
 }
 
 body {

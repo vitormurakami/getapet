@@ -36,10 +36,11 @@
                 <%
                     List<Adocao> list = new ArrayList();
                     AdocaoDAO adocaoDao = new AdocaoDAO();
-                    list = adocaoDao.listarSolicitacoesPorAnimal(Integer.parseInt(request.getParameter("animalId"))); //Buscando lista de solicitações de adoção para um animal
+                    //Buscando lista de solicitações de adoção para um animal
+                    list = adocaoDao.listarSolicitacoesPorAnimal(Integer.parseInt(request.getParameter("animalId"))); 
 
+                    //Percorrendo lista, para cada resultado cria uma linha na tabela com os dados do adotante e um botão para aprovar a solicitação
                     for (int i = 0; i < list.size(); i++) {
-                        //Percorrendo lista, para cada resultado cria uma linha na tabela com os dados do adotante e um botão para aprovar a solicitação
                 %>
                 <tr>
                     <td><%=list.get(i).getAdotanteNome()%></td>
@@ -59,7 +60,8 @@
             </tbody>
 
         </table>
-        <%                if (list.isEmpty()) { // se a lista estiver vazia exibir a mensagem abaixo
+        <%                
+            if (list.isEmpty()) { // se a lista estiver vazia exibir a mensagem abaixo
         %>
         <h2>Não há solicitações de adoção para este animal</h2>
         <%

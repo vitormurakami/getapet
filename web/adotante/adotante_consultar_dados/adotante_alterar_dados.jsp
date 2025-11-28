@@ -30,7 +30,8 @@
             //Gravando dados no banco
             AdotanteDAO adotanteDao = new AdotanteDAO();
 
-            if (adotanteDao.alterar(adotante)) { //Se sucesso, exibir mensagem de sucesso
+            //Se sucesso, exibir mensagem de sucesso
+            if (adotanteDao.alterar(adotante)) { 
         %>
         <div class="display-alterar-adoatante">
             <div class="box">
@@ -38,7 +39,8 @@
                 <a href="../animais_listar/animais_listar.jsp" class="btn">Voltar à lista</a>
             </div></div>
             <%
-            } else { //Senão, exibir mensagem de erro
+            //Senão, exibir mensagem de erro
+            } else { 
             %>
 
         <div>

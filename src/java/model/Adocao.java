@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 import java.util.Date;
@@ -9,6 +5,7 @@ import java.util.Date;
 /**
  *
  * @author Vitor Hideo Murakami e Caio Rodrigues
+ * Data 18/11/2025
  */
 public class Adocao {
     private int id;

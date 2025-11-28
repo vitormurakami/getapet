@@ -21,8 +21,8 @@
     <body>
         <header>
             <nav class="menu">
-                <a href="../adotante_consultar_adocoes/adotante_consultar_adocoes.jsp" class="btn">Minhas adoções</a>
-                <a href="/visualizar-adocoes.html" class="btn">Meus dados</a>
+                <a href="../adotante_consultar_adocoes/adotante_consultar_adocoes.jsp" class="btn-header">Minhas adoções</a>
+                <a href="/visualizar-adocoes.html" class="btn-header">Meus dados</a>
             </nav>
         </header>
         <%
@@ -42,11 +42,7 @@
                     <img>
                     <div class="descricao-animal">
                         <h1><%=animal.getNome()%></h1>
-                        <p>
-                            Luna é uma gatinha doce, curiosa e muito carinhosa. Adora tirar longas sonecas ao sol e observa
-                            tudo com seus olhinhos atentos. Gosta de brincar com bolinhas e cordões, mas o que mais ama é um
-                            bom colo e cafuné
-                        </p>
+                        <p><%=animal.getDescricao()%></p>
                     </div>
 
                 </div>

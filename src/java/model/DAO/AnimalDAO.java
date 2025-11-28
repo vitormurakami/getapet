@@ -21,6 +21,7 @@ import java.sql.SQLException;
  */
 public class AnimalDAO {
 
+    //Método para consultar dados de um animal
     public Animal consultarAnimalPorId(int animalId) throws ClassNotFoundException {
         Connection conn = null;
 
@@ -64,7 +65,7 @@ public class AnimalDAO {
         try {
             conn = ConectaBanco.conectar(); //Criando conexão com o banco
             Statement stmt = conn.createStatement(); //Instanciando statemant
-            String sql = "SELECT id, nome, descricao, porte, comportamento, especie, peso, status FROM getapet.animal where status = 'DISPONIVEL';";//Criando instrução sql
+            String sql = "SELECT id, nome, descricao, porte, comportamento, especie, peso, status FROM getapet.animal where status = 'DISPONIVEL';";
             ResultSet rs = stmt.executeQuery(sql); //Executando instrução sql
 
             int nmr_registros = 0; //Contador de registros
@@ -96,6 +97,7 @@ public class AnimalDAO {
         }
     }
 
+    //Método para excluir um animal
     public boolean excluirAnimal(int animalId) throws ClassNotFoundException {
         Connection conn = null;
 
@@ -118,13 +120,14 @@ public class AnimalDAO {
         }
     }
     
+    //Método para atualizar status de um animal para ADOTADO
     public boolean animalAdotado (int animalId) throws ClassNotFoundException {
         Connection conn = null;
 
         try {
             conn = ConectaBanco.conectar(); //Criando conexão com o banco
             Statement stmt = conn.createStatement(); //Instanciando statemant
-            String sql = "UPDATE getapet.animal SET status='ADOTADO' where id = " + animalId;//Criando instrução sql
+            String sql = "UPDATE getapet.animal SET status='ADOTADO' where id = " + animalId;
 
             int result = stmt.executeUpdate(sql); //Executando instrução sql
             conn.close(); // Fechando conexão
@@ -140,6 +143,7 @@ public class AnimalDAO {
         }
     }
     
+    //Método para cadastrar um novo animal
     public boolean cadastrar(Animal animal) throws ClassNotFoundException{
         Connection conn = null;
 

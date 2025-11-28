@@ -18,7 +18,8 @@
     <body>
         <%
             AnimalDAO animalDao = new AnimalDAO();
-            boolean result = animalDao.excluirAnimal(Integer.parseInt(request.getParameter("animalId")));//Excluindo animal da base de dados
+            //Excluindo animal da base de dados
+            boolean result = animalDao.excluirAnimal(Integer.parseInt(request.getParameter("animalId")));
             if(result == true){ //Se a exclusão der certo, exiba a mensagem abaixo
         %>
             <div class="display">

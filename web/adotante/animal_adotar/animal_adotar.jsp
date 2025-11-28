@@ -32,7 +32,8 @@
             //Inserindo na base de dados a solicitação de adoção
             boolean resultAdocao = adocaoDao.aplicarAdocao(animalNome, animalId, ongId, adotanteId, adotanteNome, adotanteTelefone); 
             
-            if (resultAdocao == true) { //Exibindo mensagem de acordo com resultado da operação
+            //Exibindo mensagem de acordo com resultado da operação
+            if (resultAdocao == true) { 
         %>
         <div class="display-adocao">
             <div class="box">

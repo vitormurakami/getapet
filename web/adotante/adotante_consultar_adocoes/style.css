@@ -10,32 +10,6 @@
     font-family: "Roboto", sans-serif;
 }
 
-header {
-    background: #D9D9D9;
-    padding: 10px 20px;
-    border-bottom: 1px solid #ddd;
-}
-
-.menu {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.btn {
-    text-decoration: none;
-    background: #AC7F5E;
-    color: white;
-    padding: 8px 14px;
-    border-radius: 6px;
-    transition: 0.2s;
-}
-
-.btn:hover {
-    background: #0056b3;
-}
-
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -57,23 +31,22 @@ th {
     font-weight: 600;
 }
 
-/* Distribuindo melhor os campos */
 th:nth-child(1), td:nth-child(1) {
-    width: 30%; /* Nome do animal maior */
+    width: 30%;
 }
 
 th:nth-child(2), td:nth-child(2) {
-    width: 20%; /* Status médio */
+    width: 20%;
     text-align: center;
 }
 
 th:nth-child(3), td:nth-child(3) {
-    width: 25%; /* Data */
+    width: 25%;
     text-align: center;
 }
 
 th:nth-child(4), td:nth-child(4) {
-    width: 25%; /* Botões */
+    width: 25%;
     text-align: center;
 }
 
@@ -99,12 +72,12 @@ tr:nth-child(even) {
 h1 {
     text-align: center;
     color: #333;
-    margin: 20px auto 20px auto; /* topo: 0, lateral: auto, bottom: 20px */
+    margin: 20px auto 20px auto;
 }
 .center {
     display: flex;
-    justify-content: center; /* Centraliza horizontalmente */
-    margin-top: 20px;        /* Ajuste se quiser mais afastado do topo */
+    justify-content: center;
+    margin-top: 20px;
 }
 
 .btn-voltar {

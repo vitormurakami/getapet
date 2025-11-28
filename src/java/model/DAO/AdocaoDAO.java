@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model.DAO;
 
 import Config.ConectaBanco;
@@ -18,10 +14,12 @@ import model.Adocao;
 /**
  *
  * @author Vitor Hideo Murakami e Caio Rodrigues
+ * Data 18/11/2025
  */
 public class AdocaoDAO {
 
-    public boolean aplicarAdocao(String animalNome, int animalId, int ongId, int adotanteId, String adotanteNome, String adotanteTelefone) throws ClassNotFoundException { //
+    //Método para cadastrar solicitação de adoção
+    public boolean aplicarAdocao(String animalNome, int animalId, int ongId, int adotanteId, String adotanteNome, String adotanteTelefone) throws ClassNotFoundException {
         Connection conn = null;
         try {
             conn = ConectaBanco.conectar(); //Chamando método para criar conexão
@@ -30,9 +28,9 @@ public class AdocaoDAO {
             Date date = new Date();
             Timestamp ts = new Timestamp(date.getTime());
 
-            //Criando comando sql
+            //Criando comando sql para inserir solicitação do adoção na tabela de lançamento
             String sql = "INSERT INTO getapet.adocao_lancamento (ani_nome, ani_id, ong_id, ado_id, ado_nome, ado_telefone , data, status) VALUES (" + "'" + animalNome + "'" + "," + animalId + "," + ongId + "," + adotanteId + "," + "'" + adotanteNome + "'" + "," + "'" + adotanteTelefone + "'" + "," + "'" + ts + "'" + ",'EM ANALISE')";
-            System.out.println("SQL - " + sql);
+            
             stmt.executeUpdate(sql); //Executa comando sql
             conn.close();
         } catch (SQLException ex) {
@@ -42,7 +40,8 @@ public class AdocaoDAO {
         return true;
     }
 
-    public boolean desistirAdocao(int adocaoId, String animalNome, int animalId, int ongId, int adotanteId) throws ClassNotFoundException { //
+    //Método para cancelar solicitação de adoção
+    public boolean desistirAdocao(int adocaoId, String animalNome, int animalId, int ongId, int adotanteId) throws ClassNotFoundException {
         Connection conn = null;
         try {
             conn = ConectaBanco.conectar(); //Chamando método para criar conexão
@@ -51,8 +50,7 @@ public class AdocaoDAO {
             Date date = new Date();
             Timestamp ts = new Timestamp(date.getTime());
 
-            //Criando comando sql
-            //String sql = "INSERT INTO getapet.adocao_lancamento (ani_nome, ani_id, ado_id, ong_id, data, status) VALUES ("+"'"+ animalNome+"'"+ "," + animalId + "," + ongId + "," + adotanteId + "," + "'" + ts + "'" + ",'CANCELADO')";
+            //montando instrução sql para excluir solicitação de adoção
             String sql = "DELETE FROM getapet.adocao_lancamento WHERE id = " + adocaoId + ";";
             System.out.println("SQL - " + sql);
             stmt.executeUpdate(sql); //Executa comando sql
@@ -64,6 +62,7 @@ public class AdocaoDAO {
         return true;
     }
 
+    //Método para confirmar e finalizar a solicitação de adoção
     public boolean animalAdotado(int adocaoId, int animalId) throws ClassNotFoundException { //
         Connection conn = null;
         try {
@@ -73,15 +72,14 @@ public class AdocaoDAO {
             Date date = new Date();
             Timestamp ts = new Timestamp(date.getTime());
             
+            //Montando instrução sql para aprovar a solicitação de adoção, atualizando o status para ADOTADO
             String sqlSetAdotado = "UPDATE getapet.adocao_lancamento SET status = 'ADOTADO' WHERE id = " + adocaoId;
             
-            System.out.println("SQL1 " + sqlSetAdotado);
-            
+            //Montando instrução sql para negar as outras solicitações de adoção do animal adotado, atualizando o status para NEGADO
             String sqlSetNegado = "UPDATE getapet.adocao_lancamento SET status = 'NEGADO' WHERE ani_id = " + animalId + " AND id != " + adocaoId;
             
-            System.out.println("SQL2 " + sqlSetNegado);
-            stmt.executeUpdate(sqlSetAdotado); //Executa comando sql
-            stmt.executeUpdate(sqlSetNegado); //Executa comando sql
+            stmt.executeUpdate(sqlSetAdotado); //Executa comando sqlSetAdotado
+            stmt.executeUpdate(sqlSetNegado); //Executa comando sqlSetNegado
             conn.close();
         } catch (SQLException ex) {
             System.out.println("Erro SQL: " + ex);
@@ -90,6 +88,7 @@ public class AdocaoDAO {
         return true;
     }
 
+    //Método para consultar solicitação de adoção
     public Adocao consultarAdocaoPorId(int adocaoId) throws ClassNotFoundException {
         Connection conn = null;
 
@@ -98,6 +97,7 @@ public class AdocaoDAO {
 
             Statement stmt = conn.createStatement();
 
+            //Montando instrução sql para selecionar adoção
             String sql = "SELECT * FROM getapet.adocao_lancamento WHERE id = " + adocaoId + ";";
             ResultSet rs = stmt.executeQuery(sql);
 
@@ -124,6 +124,7 @@ public class AdocaoDAO {
         }
     }
 
+    //Método para consultar lista de solicitações por adotante
     public List<Adocao> consultarAdocoesPorAdotante() throws ClassNotFoundException {
         Connection conn = null;
         List<Adocao> lista = new ArrayList<>();
@@ -133,6 +134,7 @@ public class AdocaoDAO {
 
             Statement stmt = conn.createStatement();
 
+            //Montando instrução sql que retorna o lançamento mais recente de adoção de cada animal
             String sql = "SELECT a.id, a.ani_id, ani.nome AS ani_nome, a.ado_id, a.ong_id, a.data, a.status FROM adocao_lancamento a JOIN (SELECT ani_id, MAX(data) AS max_data FROM adocao_lancamento GROUP BY ani_id) ult ON a.ani_id = ult.ani_id AND a.data = ult.max_data JOIN animal ani ON ani.id = a.ani_id ORDER BY a.data DESC;";
             ResultSet rs = stmt.executeQuery(sql);
 
@@ -158,6 +160,7 @@ public class AdocaoDAO {
         }
     }
 
+    //Método para listar as solicitações de adoção por animal
     public List<Adocao> listarSolicitacoesPorAnimal(int animalId) throws ClassNotFoundException {
         Connection conn = null;
         List<Adocao> lista = new ArrayList<>();
